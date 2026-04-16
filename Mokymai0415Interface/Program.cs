@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 
 namespace Mokymai0415Interface
 {
@@ -47,7 +48,7 @@ namespace Mokymai0415Interface
         }
     }
 
-    internal class Program
+    public class Program
     {
         static void Main(string[] args)
         {
@@ -56,13 +57,58 @@ namespace Mokymai0415Interface
             shapes.Add(new Rectangle(10, 12));
             shapes.Add(new Rectangle(5, 2));
 
-            var r = new Rectangle(52, 23);
-            r.Location = new Point();
-
             for (int i = 0; i < shapes.Count; i++)
             {
-                shapes[i].Location = new Point();
                 Console.WriteLine(shapes[i].GetArea());
+            }
+
+            Console.WriteLine("foreach:");
+
+            foreach (var item in shapes)
+            {
+                Console.WriteLine(item.GetArea());
+            }
+
+            Console.WriteLine("my list:");
+            var myList = new MyList();
+            for (int i = 0; i < MyList.MaxSize; i++)
+            {
+                myList.Add(i);
+            }
+            myList.Reset();
+
+            foreach (var item in myList)
+            {
+                Console.WriteLine(item);
+            }
+        }
+
+        public class MyList : IEnumerable, IEnumerator
+        {
+            public const int MaxSize = 1000;
+            private int[] array = new int[MaxSize];
+            private int index = -1;
+            public object Current => array[index];
+
+            public void Add(int value)
+            {
+                array[++index] = value;
+            }
+
+            public IEnumerator GetEnumerator()
+            {
+                return this;
+            }
+
+            public bool MoveNext()
+            {
+                index++;
+                return index < MaxSize;
+            }
+
+            public void Reset()
+            {
+                index = -1;
             }
         }
     }
